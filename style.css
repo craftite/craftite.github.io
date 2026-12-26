@@ -3,6 +3,7 @@
 :root{color-scheme:light dark;--ground:#CDD1CB;--face:#E4E7E1;--ink:#181A17;--muted:#454A43;--line:#969C93;--go:#2F6B22;--go-edge:#1C4413;--blue:#26429A;--hi:rgb(255 255 255/.75);--lo:rgb(0 0 0/.24)}
 @media (prefers-color-scheme:dark){:root{--ground:#1D1E1C;--face:#30322E;--ink:#EEF0EA;--muted:#B4B9AF;--line:#565A52;--go:#86CC62;--go-edge:#4B8A30;--blue:#A9BCFF;--hi:rgb(255 255 255/.14);--lo:rgb(0 0 0/.5)}}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 "Atkinson Hyperlegible Next",Verdana,sans-serif}
 h1,h2,h3{font-family:"Jersey 20",monospace;font-weight:400;line-height:.86;margin:0;text-wrap:balance}
 p{margin:0}
@@ -11,6 +12,7 @@ a:hover{color:var(--blue)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:64px;padding:6px 28px}
+.bar nav{display:flex;gap:inherit}
 .bar a{display:flex;align-items:center;min-height:44px}
 .brand{gap:12px;margin-right:14px;font:400 34px/.86 "Jersey 20",monospace;text-decoration:none}
 
@@ -41,16 +43,22 @@ h2{font-size:56px;margin-bottom:26px}
 footer{margin-top:56px;padding:22px 28px 40px;border-top:2px solid var(--line);font-size:15px;color:var(--muted)}
 footer p{max-width:60em}
 footer p+p{margin-top:8px}
+footer a{display:inline-block;padding:12px 0}
 
-@media (max-width:820px){
+/* Phones: the art at half size, so the headline fits on the first screen. */
+@media (max-width:900px){
 .depth{display:none}
 .cores{flex-wrap:wrap;padding:0;min-height:0}
 .lead{display:contents}
-.core{flex-basis:20%}
+.core{flex-basis:16%;zoom:.5}
 .lead .core{flex-grow:2}
-.core:nth-child(n+5){display:none}
+.core:nth-child(n+6){display:none}
 .intro{order:1;flex:0 0 100%;padding:24px 20px 0}
 .bar,section,footer{padding-left:20px;padding-right:20px}
+.bar{column-gap:16px}
+.brand{margin-right:0}
 .row{grid-template-columns:1fr}
 h2{font-size:46px}
 }
+/* A phone held sideways is too short for the slices to come first. */
+@media (max-width:900px) and (orientation:landscape){.intro{order:-1;padding-bottom:28px}}
