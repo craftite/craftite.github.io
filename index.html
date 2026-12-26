@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craftite, a Minecraft: Java Edition launcher</title>
+<meta name="description" content="A free, open-source launcher for Minecraft: Java Edition, in development for Windows and Linux.">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/jersey20.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+<a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Craftite</a>
+<a href="#features">What it does</a>
+<a href="#sign-in">Signing in</a>
+</header>
+
+<main>
+<div class="hero">
+<ul class="depth" aria-hidden="true">
+<li style="--mods:0">No mods</li><li style="--mods:50">50</li><li style="--mods:100">100</li><li style="--mods:150">150</li><li style="--mods:200">200</li>
+</ul>
+<div class="cores">
+<div class="lead">
+<div class="core" style="--art:url(art/meadow.png);--mods:84"></div>
+<div class="intro">
+<h1>Every modpack gets its own slice of world</h1>
+<p>Craftite is a free launcher for Minecraft: Java Edition. Each slice is one of your instances, and the more mods it has, the deeper it goes.</p>
+<p class="status">In development for Windows and Linux. There’s nothing to download yet.</p>
+</div>
+</div>
+<div class="core" style="--art:url(art/cherry.png);--x:60px;--mods:41"></div>
+<div class="core" style="--art:url(art/badlands.png);--x:-20px;--mods:212"></div>
+<div class="core" style="--art:url(art/ocean.png);--x:-60px;--mods:0"></div>
+<div class="core" style="--art:url(art/ember.png);--mods:136"></div>
+<div class="core" style="--art:url(art/taiga.png);--x:120px;--mods:63"></div>
+<div class="core" style="--art:url(art/nightglow.png);--x:-60px;--mods:97"></div>
+</div>
+</div>
+
+<section id="features">
+<h2>What we’re building</h2>
+<div class="row">
+<h3>Memory that fits the pack</h3>
+<div>
+<p>Craftite looks for the amount a modpack asks for, suggests it, and tells you why. You can always pick another block.</p>
+<div class="memory" role="img" aria-label="Example: 6 of 16 blocks filled"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="note">Example: the pack’s page says 6 to 8 GB, and the PC has 16. One block is 1 GB.</p>
+</div>
+</div>
+<div class="row">
+<h3>See which mods need each other</h3>
+<p>Mods are grouped by what depends on what. If you turn off one that others need, Craftite tells you first.</p>
+</div>
+<div class="row">
+<h3>One search for mods and packs</h3>
+<p>Look through Modrinth and CurseForge together, pick what you want, and install it along with anything it needs.</p>
+</div>
+<div class="row">
+<h3>Bring your Prism instances</h3>
+<p>Craftite can copy your instances and settings from Prism Launcher. Your Prism folder is never changed, so you can keep using both.</p>
+</div>
+</section>
+
+<section id="sign-in">
+<h2>Signing in</h2>
+<div class="row">
+<h3>Your password stays with Microsoft</h3>
+<div>
+<p>You sign in on Microsoft’s own page, so Craftite never sees your password. It uses your account to check that you own the game and to load your profile and skin.</p>
+<p>Your sign-in is saved on your PC and sent only to Microsoft, Xbox and Minecraft services.</p>
+</div>
+</div>
+<div class="row">
+<h3>Open source at 1.0</h3>
+<p>Craftite is based on <a href="https://prismlauncher.org">Prism Launcher</a>. Its code will be published under the GPL-3.0 license with version 1.0.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+<p>Craftite is a separate project. It isn’t endorsed by or affiliated with Prism Launcher.</p>
+<p>Contact: <a href="mailto:hello@craftite.org">hello@craftite.org</a></p>
+</footer>
+
+<script>
+// Cuts the stepped bottom edge, with the same generator as the launcher. Without it the edge is straight.
+document.querySelectorAll('.core').forEach((core, i) => {
+  const mods = +core.style.getPropertyValue('--mods'), y = 258 + mods * 1.5, points = ['0 0', '720px 0'];
+  let r = (i + 1 + mods) * 97 + 13;
+  for (let x = 720; x > 0; x -= 16) {
+    r = r * 16807 % 2147483647;
+    const step = y + (r % 3 - 1) * 8;
+    points.push(`${x}px ${step}px`, `${x - 16}px ${step}px`);
+  }
+  core.style.clipPath = `polygon(${points})`;
+});
+</script>
+</body>
+</html>
